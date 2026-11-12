@@ -1,0 +1,81 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+    disable-history: false;
+}
+
+* {
+    bg: #111111;
+    bg-alt: #1a1a1a;
+    fg: #eeeeee;
+    red: #ff5555;
+    red-dark: #e85d5d;
+    border: #3a3a3a;
+}
+
+window {
+    width: 600px;
+    border: 1px;
+    border-color: @red;
+    border-radius: 10px;
+    background-color: @bg;
+    padding: 20px;
+}
+
+mainbox {
+    children: [inputbar, listview];
+    spacing: 15px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @bg-alt;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+prompt {
+    text-color: @red;
+    padding: 0px 10px 0px 0px;
+}
+
+entry {
+    text-color: @fg;
+    placeholder: "Search...";
+    placeholder-color: #777777;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 5px;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+element normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @red;
+    text-color: #111111;
+}
+
+element-icon {
+    size: 24px;
+    padding: 0px 10px 0px 0px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
