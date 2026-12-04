@@ -1,5 +1,4 @@
-hl.dsp.exec_cmd("sh -c 'wl-paste --type text --watch cliphist store &'")
-hl.dsp.exec_cmd("hyprpaper")
+
 
 -- This is an example Hyprland Lua config file.
 -- Refer to the wiki for more information.
@@ -94,7 +93,7 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"0xffe85d5d", "0xffff5555"}, angle = 45 },
+            active_border   = { colors = {"0xffffffff", "0xff7a7a7a"}, angle = 45 },
             inactive_border = "0xff3a3a3a",
         },
 
@@ -222,10 +221,10 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "es",
-        kb_variant = "",
+          kb_layout  = "us",
+        kb_variant = "altgr-intl",
         kb_model   = "",
-        kb_options = "",
+        kb_options = "lv3:caps_switch,shift:both_capslock",
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -297,9 +296,9 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("F3", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("F2", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("F2", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("F1", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
 hl.bind("F4",hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
@@ -354,7 +353,7 @@ hl.window_rule({
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
+    match = { class = "hyprland-run)" },
 
     move  = "20 monitor_h-120",
     float = true,
@@ -362,21 +361,28 @@ hl.window_rule({
 
 -- PERSONALIZACION
 -- Binds personalizadas 
-hl.bind(mainMod .. " + Control_R", hl.dsp.exec_cmd("sh -c 'cliphist list | rofi -dmenu -p 'Portapapeles' | cliphist decode | wl-copy'"))
-hl.bind(mainMod .. " + Menu", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Eliminar elemento' | cliphist delete"))
+hl.bind(mainMod .. "+ G", hl.dsp.exec_cmd("sh -c 'cliphist list | rofi -dmenu -p 'Portapapeles' | cliphist decode | wl-copy'"))
+hl.bind(mainMod .. "+ BackSpace", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Eliminar elemento' | cliphist delete"))
 
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("rofi -show window"))
 
 
 
-hl.bind("Print", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"))
-hl.bind("Alt_L + Shift_L + Return", hl.dsp.exec_cmd("systemctl poweroff"))
+hl.bind(mainMod .. "+ backslash", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"))
 
 -- Inicio de aplicaciones
 --
-hl.dsp.exec_cmd("wl-paste --type text --watch cliphist store &")
-hl.dsp.exec_cmd("wl-paste --type image --watch cliphist store &")
+hl.on("hyprland.start", function ()
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+end)
 
 
+hl.on("hyprland.start", function ()
+    hl.exec_cmd("waybar")
+end)
 
+hl.bind(mainMod.. "+ B", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
+hl.bind(mainMod.. "+ W", hl.dsp.exec_cmd("waybar"))
+hl.bind(mainMod.. "+ R", hl.dsp.exec_cmd("killall waybar; waybar"))
