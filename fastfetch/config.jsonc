@@ -1,92 +1,95 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-    "logo": 
-{
-    "type": "auto",        // Logo type: auto, builtin, small, file, etc.
-    "source": "/home/tcasco/Pictures/tripleT.txt",      // Built-in logo name or file path
-    "width": 35,           // Width in characters
-    "height": 15,
-    "color":{"1":"#8b0000"},// Height in characters
-    "padding": {
-        "top": 0,          // Top padding
-        "left": 0,         // Left padding
-        "right": 2         // Right padding
-    }
-},
-
-    "display": 
-    {"separator": ":",     // Separator between keys and values
-    "color": {
-        "keys": "#8b0000",    // Key color
-        "title": "bright_red"     // Title color
-    },
-    "key": {
-        "width": 15,       // Aligns keys to this width
-        "type": "string"   // string, icon, both, or none
-    },
-    "bar": {
-        "width": 10,       // Width of percentage bars
-        "char": {
-            "elapsed": "■", // Character for elapsed portion
-            "total": "-"}    // Character for total portion
+    "logo": {
+        "type": "auto",
+        "source": "/home/tcasco/Pictures/167661-negro-rosa-de_colores-azul-morado-3840x2160.jpg",
+        "width": 25,
+        "height": 18,
+        "color": {
+            "1": "#ffffff" // 10% Acento: Logo en blanco puro
         },
-    "percent": {
-        "type": 9,         // 1=number, 2=bar, 3=both, 9=colored number
-        "color": 
-        {
-            "green": "#ff0000",
-            "yellow": "#a60000",
-            "red": "#4f0000"
+        "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 2
         }
-    }}, 
-    "modules": ["title",
-    "separator",
-    {
-      "type":"cpu",
-      "key":"CPU" 
-
     },
-    {
-        "type": "os",
-        "key": "OS",
-        "format": "{name} {version}"
-    },
-    {
-        "type": "kernel",
-        "key": "Kernel",
-        "keycolor":"#8b0000"
-    },
-    {
-      "type":"disk",
-    "key":"Disk"
-    },
-    {
-      "type":"terminal",
-    "key":"Terminal"
-    },
-    {
-      "type":"shell",
-    "key":"Shell"
-    },
-    {
-      "type":"localip",
-      "key":"LAN"
-    },
-    {
-      "type":"board",
-      "key":"Board"
-    },
-    {
-      "type":"wm",
-      "key":"Win Man"
-    },
-    {
-        "type": "memory",
-        "key": "Memory",
+    "display": {
+        "separator": ": ",
+        "color": {
+            "keys": "#8a8a8a",       // 30% Secundario: Etiquetas en gris medio
+            "title": "bright_white", // 10% Acento: Usuario@host en blanco brillante
+            "separator": "#404040"   // 60% Base: Separador sutil
+        },
+        "key": {
+            "width": 15,
+            "type": "string"
+        },
+        "bar": {
+            "width": 10,
+            "char": {
+                "elapsed": "■",
+                "total": "-"
+            }
+        },
         "percent": {
-            "type": 3,     // Show both percentage number and bar
-            "green": 30,   // Values below 30% in green
-            "yellow": 70   // 30-70% in yellow, >70% in red
+            "type": 9,
+            "color": {
+                "green": "#737373",  // Carga baja (<30%): Gris discreto
+                "yellow": "#d4d4d4", // Carga media (30-70%): Gris plata
+                "red": "#ffffff"     // Carga alta (>70%): Blanco puro de alerta
+            }
         }
-    }
-]}
+    },
+    "modules": [
+        "title",
+        "separator",
+        {
+            "type": "cpu",
+            "key": "CPU"
+        },
+        {
+            "type": "os",
+            "key": "OS",
+            "format": "{name} {version}"
+        },
+        {
+            "type": "kernel",
+            "key": "Kernel",
+            "keyColor": "#8a8a8a" // Corregido: camelCase requerido por fastfetch
+        },
+        {
+            "type": "disk",
+            "key": "Disk"
+        },
+        {
+            "type": "terminal",
+            "key": "Terminal"
+        },
+        {
+            "type": "shell",
+            "key": "Shell"
+        },
+        {
+            "type": "localip",
+            "key": "LAN"
+        },
+        {
+            "type": "board",
+            "key": "Board"
+        },
+        {
+            "type": "wm",
+            "key": "Win Man"
+        },
+        {
+            "type": "memory",
+            "key": "Memory",
+            "percent": {
+                "type": 3,
+                "green": 30,
+                "yellow": 70
+            }
+        }
+    ]
+}
