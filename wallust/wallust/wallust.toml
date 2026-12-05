@@ -50,6 +50,7 @@ palette = "saliencedark"
 # ¡ If either one is a directory, then both SHOULD be one. !
  css_central = { template = 'colors.css', target = '~/.cache/wallust/colors.css' }
  lua_colors= {template='colors.lua', target='~/.cache/wallust/colors.lua'}
+ zsh_color={template='colors.zsh', target='~/.cache/wallust/colors.zsh'}
 
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.
