@@ -1,0 +1,324 @@
+@import "../../.cache/wallust/colors.css";
+
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: alpha(@background, 0.85);
+    border-bottom: 3px solid @color8;
+    color: @foreground;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+window#waybar.termite {
+    background-color: @background;
+}
+
+window#waybar.chromium {
+    background-color: @background;
+    border: none;
+}
+
+button {
+    box-shadow: inset 0 -3px transparent;
+    border: none;
+    border-radius: 0;
+}
+
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -3px @foreground;
+}
+
+#pulseaudio:hover {
+    background-color: @color11;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background-color: transparent;
+    color: @foreground;
+}
+
+#workspaces button:hover {
+    background: alpha(@color8, 0.3);
+}
+
+#workspaces button.focused, #workspaces button.active {
+    background-color: @color4;
+    color: @background;
+    box-shadow: inset 0 -3px @foreground;
+}
+
+#workspaces button.urgent {
+    background-color: @color1;
+    color: @background;
+}
+
+#mode {
+    background-color: @color4;
+    color: @background;
+    box-shadow: inset 0 -3px @foreground;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd {
+    padding: 0 10px;
+    color: @background;
+}
+
+#window,
+#workspaces {
+    margin: 0 4px;
+}
+
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    background-color: @color4;
+}
+
+#battery {
+    background-color: @foreground;
+    color: @background;
+}
+
+#battery.charging, #battery.plugged {
+    color: @background;
+    background-color: @color2;
+}
+
+@keyframes blink {
+    to {
+        background-color: @foreground;
+        color: @background;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: @color1;
+    color: @foreground;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#power-profiles-daemon {
+    padding-right: 15px;
+}
+
+#power-profiles-daemon.performance {
+    background-color: @color1;
+    color: @foreground;
+}
+
+#power-profiles-daemon.balanced {
+    background-color: @color4;
+    color: @background;
+}
+
+#power-profiles-daemon.power-saver {
+    background-color: @color2;
+    color: @background;
+}
+
+label:focus {
+    background-color: @background;
+}
+
+#cpu {
+    background-color: @color2;
+    color: @background;
+}
+
+#memory {
+    background-color: @color5;
+}
+
+#disk {
+    background-color: @color3;
+}
+
+#backlight {
+    background-color: @color6;
+}
+
+#network {
+    background-color: @color4;
+}
+
+#network.disconnected {
+    background-color: @color1;
+    color: @foreground;
+}
+
+#pulseaudio {
+    background-color: @color3;
+    color: @background;
+}
+
+#pulseaudio.muted {
+    background-color: @color8;
+    color: @foreground;
+}
+
+#wireplumber {
+    background-color: @color6;
+    color: @background;
+}
+
+#wireplumber.muted {
+    background-color: @color1;
+    color: @foreground;
+}
+
+#custom-media {
+    background-color: @color2;
+    color: @background;
+    min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+    background-color: @color2;
+}
+
+#custom-media.custom-vlc {
+    background-color: @color3;
+}
+
+#temperature {
+    background-color: @color11;
+}
+
+#temperature.critical {
+    background-color: @color1;
+    color: @foreground;
+}
+
+#tray {
+    background-color: @color4;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @color1;
+}
+
+#idle_inhibitor {
+    background-color: @color8;
+    color: @foreground;
+}
+
+#idle_inhibitor.activated {
+    background-color: @foreground;
+    color: @background;
+}
+
+#mpd {
+    background-color: @color2;
+    color: @background;
+}
+
+#mpd.disconnected {
+    background-color: @color1;
+    color: @foreground;
+}
+
+#mpd.stopped {
+    background-color: @color8;
+    color: @foreground;
+}
+
+#mpd.paused {
+    background-color: @color10;
+}
+
+#language {
+    background: @color6;
+    color: @background;
+    padding: 0 5px;
+    margin: 0 5px;
+    min-width: 16px;
+}
+
+#keyboard-state {
+    background: @color10;
+    color: @background;
+    padding: 0 0px;
+    margin: 0 5px;
+    min-width: 16px;
+}
+
+#keyboard-state > label {
+    padding: 0 5px;
+}
+
+#keyboard-state > label.locked {
+    background: alpha(@background, 0.2);
+}
+
+#scratchpad {
+    background: alpha(@background, 0.2);
+    color: @foreground;
+}
+
+#scratchpad.empty {
+    background-color: transparent;
+}
+
+#privacy {
+    padding: 0;
+}
+
+#privacy-item {
+    padding: 0 5px;
+    color: @foreground;
+}
+
+#privacy-item.screenshare {
+    background-color: @color11;
+}
+
+#privacy-item.audio-in {
+    background-color: @color2;
+}
+
+#privacy-item.audio-out {
+    background-color: @color4;
+}
+
