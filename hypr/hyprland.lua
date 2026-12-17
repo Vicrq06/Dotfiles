@@ -399,4 +399,4 @@ end)
 hl.bind(mainMod.. "+ B", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 hl.bind(mainMod.. "+ W", hl.dsp.exec_cmd("waybar"))
 hl.bind(mainMod.. "+ R", hl.dsp.exec_cmd("killall waybar; waybar"))
-
+hl.bind(mainMod.. "+ SHIFT + R",hl.dsp.exec_cmd("systemctl suspend"))
