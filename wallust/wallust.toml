@@ -51,7 +51,7 @@ palette = "saliencedark"
  css_central = { template = 'colors.css', target = '~/.cache/wallust/colors.css' }
  lua_colors= {template='colors.lua', target='~/.cache/wallust/colors.lua'}
  zsh_color={template='colors.zsh', target='~/.cache/wallust/colors.zsh'}
-
+ rofi_colors={template='colors.rasi',target='~/.cache/wallust/colors.rasi'}
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.
 #wallpaper = """swww img "$(find ~/Media/Pictures/Wallpapers -iregex '.*.\\(jpg\\|jpeg\\|png\\|gif\\)' -type f | shuf -n 1)" """
