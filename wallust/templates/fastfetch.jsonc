@@ -1,0 +1,95 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "auto",
+        "source":"/home/tcasco/Pictures/167661-negro-rosa-de_colores-azul-morado-3840x2160.jpg",
+        "width": 25,
+        "height": 18,
+        "color": {
+            "1": "{{color4}}" // 10% Acento principal: color destacado del wallpaper
+        },
+        "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 2
+        }
+    },
+    "display": {
+        "separator": ": ",
+        "color": {
+            "keys": "{{color6}}",      // 30% Secundario: Etiquetas
+            "title": "{{color4}}",     // 10% Acento: Usuario@host
+            "separator": "{{color8}}"  // 60% Base: Separador sutil
+        },
+        "key": {
+            "width": 15,
+            "type": "string"
+        },
+        "bar": {
+            "width": 10,
+            "char": {
+                "elapsed": "■",
+                "total": "-"
+            }
+        },
+        "percent": {
+            "type": 9,
+            "color": {
+                "green": "{{color8}}",  // Carga baja (<30%): Discreto
+                "yellow": "{{color6}}", // Carga media (30-70%): Secundario
+                "red": "{{color1}}"     // Carga alta (>70%): Acento de alerta
+            }
+        }
+    },
+    "modules": [
+        "title",
+        "separator",
+        {
+            "type": "cpu",
+            "key": "CPU"
+        },
+        {
+            "type": "os",
+            "key": "OS",
+            "format": "{% raw %}{name} {version}{% endraw %}"
+        },
+        {
+            "type": "kernel",
+            "key": "Kernel",
+            "keyColor": "{{color6}}"
+        },
+        {
+            "type": "disk",
+            "key": "Disk"
+        },
+        {
+            "type": "terminal",
+            "key": "Terminal"
+        },
+        {
+            "type": "shell",
+            "key": "Shell"
+        },
+        {
+            "type": "localip",
+            "key": "LAN"
+        },
+        {
+            "type": "board",
+            "key": "Board"
+        },
+        {
+            "type": "wm",
+            "key": "Win Man"
+        },
+        {
+            "type": "memory",
+            "key": "Memory",
+            "percent": {
+                "type": 3,
+                "green": 30,
+                "yellow": 70
+            }
+        }
+    ]
+}

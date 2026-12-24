@@ -1,7 +1,7 @@
 # Created by newuser for 5.9.1
 
 
-[[ -f ~/.config/zsh/colors.zsh ]] && source ~/.config/zsh/colors.zsh
+[[ -f ~/.cache/wallust/colors.zsh ]] && source ~/.cache/wallust/colors.zsh
 
 autoload -U colors && colors
 autoload -U compinit promptinit
