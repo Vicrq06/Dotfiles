@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 
-IMG="$1"
+IMG="$(realpath "$1")"
 
 if [ -z "$IMG" ]; then
   echo "Uso: wallpaper.sh /ruta/a/imagen.jpg"
   exit 1
 fi 
 
-hyprctl hyprpaper preload "$IMG"
-hyprctl hyprpaper wallpaper ",$IMG"
-hyprctl hyprpaper unload unused
+hyprctl hyprpaper wallpaper "HDMI-A-2 ,$IMG"
 
 wallust run "$IMG"
 
