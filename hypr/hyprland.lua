@@ -390,6 +390,39 @@ hl.window_rule({
     float = true,
 })
 
+-- 1. Fuerza a Surge XT a abrir flotante y centrado para evitar el bucle de tamaño
+hl.window_rule({
+  name = "surge-xt-float",
+  match = { class = "^(Surge XT|surge-xt.*)$" },
+  float = true,
+  center = true,
+})
+
+-- 2. Desactiva efectos gráficos (blur, sombras, transparencia) en REAPER y Surge XT
+hl.window_rule({
+  name = "audio-apps-clean-render",
+  match = { class = "^(REAPER|Surge XT|surge-xt.*)$" },
+  no_blur = true,
+  no_shadow = true,
+  opaque = true,
+})
+
+-- 3. Evita el reescalado borroso o roto en ventanas XWayland
+hl.config({
+  xwayland = {
+    force_zero_scaling = true,
+  },
+})
+
+hl.window_rule({
+  name = "audio-plugins-float",
+  match = { class = "^(Surge XT|surge-xt.*|Sitala|DecentSampler|Dragonfly.*)$" },
+  float = true,
+  center = true,
+  no_blur = true,
+  no_shadow = true,
+})
+
 -- PERSONALIZACION
 -- Binds personalizadas 
 hl.bind(mainMod .. "+ G", hl.dsp.exec_cmd("sh -c 'cliphist list | rofi -dmenu -p 'Portapapeles' | cliphist decode | wl-copy'"))
@@ -409,7 +442,10 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
 
-
+--hl.on("hyprland.start", function()
+--    hl.exec_cmd("flatpak run com.rtosta.zapzap")
+--end)
+--
 hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")
 end)
