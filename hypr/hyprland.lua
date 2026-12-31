@@ -426,7 +426,7 @@ hl.window_rule({
 -- PERSONALIZACION
 -- Binds personalizadas 
 hl.bind(mainMod .. "+ G", hl.dsp.exec_cmd("sh -c 'cliphist list | rofi -dmenu -p 'Portapapeles' | cliphist decode | wl-copy'"))
-hl.bind(mainMod .. "+ BackSpace", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Eliminar elemento' | cliphist delete"))
+hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/rofi/delete-clipboard.sh"))
 
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("rofi -show window"))
