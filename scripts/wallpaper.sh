@@ -15,6 +15,8 @@ wallpaper {
     path = $IMG
     fit_mode = cover
 }
+splash=false
+
 EOF
 
 # 2. Aplica el fondo en caliente en la sesión actual (sin espacio antes de la coma)
@@ -104,13 +106,26 @@ input-field {
 
     placeholder_text = Introduce tu contraseña...
     fail_text = Contraseña incorrecta ($ATTEMPTS)
-    fade_on_empty = false
+    fade_on_empty = true
     fade_timeout = 1000
 
     halign = center
     valign = center
-    position = 0, -110
+    position = 0, -400
 }
+
+animations {
+    enabled = true
+
+    bezier = smooth, 0.16, 1, 0.3, 1
+
+    # Aparición de la pantalla
+    animation = fadeIn, 1, 3, smooth
+
+    # Desaparición al desbloquear
+    animation = fadeOut, 1, 3, smooth
+}
+
 EOF
     
 
